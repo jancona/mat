@@ -1,0 +1,44 @@
+#/bin/bash
+################################################################
+#                                                              #
+#                     M17 Audio Tools                          #
+#                                                              #
+#         Copyright (c) 2024 by Thomas A. Early N7TAE          #
+#                                                              #
+# See the LICENSE file for details about the software license. #
+#                                                              #
+################################################################
+
+
+voice='en_US-hfc_female-medium' # To try other voices, see: https://rhasspy.github.io/piper-samples/
+data_dir=voices/
+
+# Install/update piper-tts
+pip install -U piper-tts
+mkdir -p $data_dir
+# Download voice if necessary
+if [ ! -f "$data_dir$voice.onnx" ]; then
+    python3 -m piper.download_voices $voice --data-dir $data_dir
+fi
+
+python3 -m piper -f speak.wav -m $voice "[[ speɪs ]]. A. B. C. D. E. F. G. H. I. J. K. L. M. N. O. P. Q. R. S. T. U. V. W. X. Y. Zee. 0. 1. 2. 3. 4. 5. 6. 7. 8. 9. Dash. Slash. Dot. Alpha. Bravo. Charlie. Delta. Echo. Foxtrot. Golf. Hotel. India. Juliette. Kilo. Lima. Mike. November. Oscar. Papa. Quebec. Romeo. Sierra. Tango. Uniform. Victor. Whiskey. X-ray. Yankee. Zulu. M 17" --volume 0.5 --data-dir $data_dir --noise-scale 0 --noise-w-scale 0
+
+python3 -m piper -f is_already_unlinked.wav   -m $voice "Is already unlinked." --volume 0.5 --data-dir $data_dir
+
+python3 -m piper -f is_already_linked.wav     -m $voice "Is already linked." --volume 0.5 --data-dir $data_dir
+
+python3 -m piper -f is_already_linking.wav    -m $voice "Is already linking." --volume 0.5 --data-dir $data_dir
+
+python3 -m piper -f was_disconnected_from.wav -m $voice "Was disconnected from" --volume 0.5 --data-dir $data_dir
+
+python3 -m piper -f is_linked_to.wav          -m $voice "Is linked to" --volume 0.5 --data-dir $data_dir
+
+python3 -m piper -f link_refused.wav          -m $voice "The link request was refused." --volume 0.5 --data-dir $data_dir
+
+python3 -m piper -f is_unlinked.wav           -m $voice "Is not linked." --volume 0.5 --data-dir $data_dir
+
+python3 -m piper -f is_linking.wav            -m $voice "Is linking." --volume 0.5 --data-dir $data_dir
+
+python3 -m piper -f welcome.wav               -m $voice "You're listening to" --volume 0.5 --data-dir $data_dir
+
+/bin/ls -l *.wav

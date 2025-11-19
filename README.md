@@ -29,10 +29,15 @@ You'll need to do this on a debian-based computer that can play audio. It's a go
 
 `sudo apt install espeak alsa-utils sox`
 
+If you want to use [Piper](https://github.com/OHF-Voice/piper1-gpl) to generate more realistic-sounding voices:
+* Install Python: ``sudo apt python3`
+* Create a Python virtual environment: `python3 -m venv .venv/`
+* Activate it: `source .venv/bin/activate`
+
 From the repo's base directory:
 1. Create a directory for all your files and go there: `mkdir mspot && cd mspot`
-2. Make the `wav` files: `../speakwav`
-3. Then do the rest of the processing: `../makedat`
+2. Make the `wav` files: `../speakwav` (for espeak) or `../speakwav-piper` (for Piper) 
+3. Then do the rest of the processing: `../makedat` (for espeak) or `../makedat 150` (for Piper)
 
 Step 2 will create the `wav` files using espeak. You can hear what each `wav` file sounds like, for example: `aplay speak.wav`
 
